@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>41 Lisboa — Conferência &</title>
+  <meta name="description" content="41Lisboa — conferência de Inteligência Artificial, networking e startups." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;       /* fundo branco */
+      --card: #f9f9f9;     /* cinza claro para cards */
+      --muted: #666666;    /* texto secundário */
+      --accent1: #0077c2;  /* azul (igual ao da imagem) */
+      --accent2: #f58220;  /* laranja (igual ao da imagem) */
+      --glass: rgba(0,0,0,0.03);
+      --max-width: 1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: var(--bg);
+      color: #222; /* texto principal */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* NAV */
+    header{padding:22px 0;background: var(--bg);}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+    .logo{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:800
+    }
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--accent1);text-decoration:none;font-weight:600}
+    .cta{
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      padding:10px 16px;border-radius:10px;
+      color:#fff;font-weight:700;text-decoration:none
+    }
+    .mobile-toggle{display:none;background:transparent;border:0;color:var(--muted)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:40px 0}
+    .hero-left{max-width:720px}
+    .eyebrow{
+      display:inline-block;background:var(--glass);padding:6px 10px;
+      border-radius:999px;color:var(--accent1);font-weight:700;font-size:13px
+    }
+    h1{font-size:42px;margin:18px 0 12px;line-height:1.05;color:#000}
+    p.lead{color:var(--muted);font-size:16px;margin:0 0 22px}
+    .hero-cta{display:flex;gap:12px;align-items:center}
+    .btn-outline{
+      padding:12px 16px;border-radius:10px;
+      border:2px solid var(--accent1);background:transparent;
+      color:var(--accent1);text-decoration:none;font-weight:700
+    }
+
+    /* card */
+    .info-card{
+      background: var(--card);
+      padding:18px;border-radius:14px;
+      box-shadow:0 6px 24px rgba(0,0,0,0.08)
+    }
+
+    /* hero-right */
+    .hero-right{
+      background: var(--card);
+      padding:18px;border-radius:14px
+    }
+    .stat{display:flex;align-items:center;gap:12px}
+    .stat strong{font-size:20px;color:#000}
+
+    /* sections */
+    section{padding:44px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);padding:18px;border-radius:12px}
+    .speakers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .speaker{
+      background: var(--card);
+      padding:14px;border-radius:10px;text-align:center
+    }
+    .avatar{
+      width:86px;height:86px;border-radius:999px;display:inline-block;
+      background:linear-gradient(135deg,var(--accent2),var(--accent1));
+      font-weight:800;color:#fff;line-height:86px
+    }
+    .name{margin-top:10px;font-weight:700;color:#000}
+    .role{color:var(--muted);font-size:13px}
+
+    /* schedule */
+    .schedule{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .session{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:12px;border-radius:10px;background:var(--glass)
+    }
+    .time{min-width:72px;color:var(--muted);font-weight:700}
+
+    footer{
+      padding:36px 0;border-top:1px solid rgba(0,0,0,0.05);
+      background: var(--bg)
+    }
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr 360px}
+      .speakers{grid-template-columns:repeat(2,1fr)}
+      .grid-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:720px){
+      .hero{grid-template-columns:1fr;}
+      nav ul{display:none}
+      .mobile-toggle{display:inline-block}
+      .hero-right{order:2}
+      .speakers{grid-template-columns:repeat(2,1fr)}
+      .speakers .speaker .avatar{width:72px;height:72px;line-height:72px}
+    }
+    @media (max-width:420px){
+      h1{font-size:28px}
+      .hero-right{display:none}
+      .speakers{grid-template-columns:1fr}
+    }
+
+    /* utility */
+    .muted{color:var(--muted)}
+    .pill{
+      display:inline-block;padding:6px 10px;border-radius:999px;
+      background: var(--card);font-weight:700
+    }
+  </style>
+</head>
+<body>
+<header class="container">
+  <div class="nav">
+    <div class="brand">
+      <div class="logo">41</div>
+      <div>
+        <div>41Lisboa</div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600">Lisboa · Inteligência Artificial · Startups</div>
+      </div>
+    </div>
+    <nav>
+      <button class="mobile-toggle" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <ul id="navlist">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#speakers">Oradores</a></li>
+        <li><a href="#programa">Programa</a></li>
+        <li><a href="#sponsors">Parceiros</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a class="btn-outline" href="#tickets">Bilhetes</a>
+      <a class="cta" href="#registo">Regista-te</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="eyebrow">1 de Abril · Lisboa</span>
+      <h1>O encontro nacional de Inteligência Artificial, startups e networks.</h1>
+      <p class="lead">Conectar, aprender e acelerar — painéis outros estudantes, pitchs de startups, workshops práticos e milhões em networking.</p>
+      <div class="hero-cta">
+        <a class="cta" href="#tickets">Bilhetes</a>
+        <a class="btn-outline" href="#programa">Ver Programa</a>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:12px;align-items:center">
+        <div class="info-card" style="display:flex;gap:12px;align-items:center">
+          <div style="font-weight:800;font-size:22px">x?</div>
+          <div class="muted">Oradores</div>
+        </div>
+        <div class="info-card" style="display:flex;gap:12px;align-items:center">
+          <div style="font-weight:800;font-size:22px">200+</div>
+          <div class="muted">Participantes</div>
+        </div>
+      </div>
+    </div>
+    <aside class="hero-right">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-weight:700">Destaques</div>
+        <div class="pill">Novo</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="stat">
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--muted)">nome empresa</div>
+            <strong>Nome Palestra</strong>
+          </div>
+          <div class="muted">17:30</div>
+        </div>
+        <div class="stat">
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--muted)">empresa 2</div>
+            <strong>Palestra 2</strong>
+          </div>
+          <div class="muted">14:00</div>
+        </div>
+        <div class="stat">
+          <div style="flex:1">
+            <div style="font-size:13px;color:var(--muted)">empresa 3</div>
+            <strong>Palestra 3</strong>
+          </div>
+          <div class="muted">09:30</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- SPEAKERS -->
+  <section id="speakers">
+    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:18px">
+      <div>
+        <h2 style="margin:0;color:#000">Oradores em destaque</h2>
+        <div class="muted">descriçao qualquer</div>
+      </div>
+      <a class="btn-outline" href="#speakers">Ver todos</a>
+    </div>
+    <div class="speakers">
+      <div class="speaker card">
+        <div class="avatar">DC</div>
+        <div class="name">Diogo Coelho</div>
+        <div class="role">Sei la</div>
+      </div>
+      <div class="speaker card">
+        <div class="avatar">TP</div>
+        <div class="name">Telmo Pato</div>
+        <div class="role">nao faz nada</div>
+      </div>
+      <div class="speaker card">
+        <div class="avatar">MJ</div>
+        <div class="name">Mota Junior</div>
+        <div class="role">Rapper</div>
+      </div>
+      <div class="speaker card">
+        <div class="avatar">EM</div>
+        <div class="name">Elon Musk</div>
+        <div class="role">bruh</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMA -->
+  <section id="programa">
+    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:18px">
+      <div>
+        <h2 style="margin:0;color:#000">Programa — Dia 1</h2>
+        <div class="muted">Sessões selecionadas</div>
+      </div>
+      <a class="btn-outline" href="#programa">Ver programa completo</a>
+    </div>
+    <div class="schedule">
+      <div class="session">
+        <div class="time">09:00</div>
+        <div>
+          <div style="font-weight:800">Abertura & Bem-vindos</div>
+          <div class="muted">Palco Principal — 40m</div>
+        </div>
+      </div>
+      <div class="session">
+        <div class="time">10:00</div>
+        <div>
+          <div style="font-weight:800">Painel: Investimento em Startups</div>
+          <div class="muted">Palco A — 50m</div>
+        </div>
+      </div>
+      <div class="session">
+        <div class="time">11:30</div>
+        <div>
+          <div style="font-weight:800">Workshop: MLOps na prática</div>
+          <div class="muted">Sala 2 — 90m</div>
+        </div>
+      </div>
+      <div class="session">
+        <div class="time">14:00</div>
+        <div>
+          <div style="font-weight:800">Startup Pitch — Eliminatória</div>
+          <div class="muted">Startup Alley — 60m</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="sponsors">
+    <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:18px">
+      <div>
+        <h2 style="margin:0;color:#000">Parceiros</h2>
+        <div class="muted">Empresas que apoiam o evento</div>
+      </div>
+      <a class="btn-outline" href="#parceiros">Torna-te Parceiro</a>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:800">Patrocinador Platina</div>
+          <div class="muted">Empresa Global</div>
+        </div>
+        <div class="pill">Logo</div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:800">Patrocinador Ouro</div>
+          <div class="muted">Scale-ups</div>
+        </div>
+        <div class="pill">Logo</div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-weight:800">Parceiros</div>
+          <div class="muted">Media & Comunidade</div>
+        </div>
+        <div class="pill">Logo</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div style="display:flex;gap:18px;align-items:center">
+      <div class="logo">SP</div>
+      <div>
+        <div style="font-weight:700;color:#000">SummitPT</div>
+        <div class="muted">© 2025 SummitPT • Todos os direitos reservados</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <a class="muted" href="#politica">Política de Privacidade</a>
+      <a class="muted" href="#contactos">Contactos</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){
+    const nav = document.getElementById('navlist');
+    const btn = document.querySelector('.mobile-toggle');
+    if(nav.style.display === 'flex'){
+      nav.style.display = 'none';
+      btn.setAttribute('aria-expanded','false');
+    } else {
+      nav.style.display = 'flex';
+      btn.setAttribute('aria-expanded','true');
+      nav.style.position = 'absolute';
+      nav.style.right = '20px';
+      nav.style.top = '70px';
+      nav.style.background = 'rgba(255,255,255,0.95)';
+      nav.style.padding = '12px';
+      nav.style.borderRadius = '12px';
+      nav.style.flexDirection = 'column';
+    }
+  }
+</script>
+</body>
+</html>
